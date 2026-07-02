@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register — FoodOrder</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="auth-page">
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100 py-5">
+  <div class="auth-card" style="max-width:500px">
+    <div class="auth-logo">🥗 CraveZone</div>
+    <h5 class="auth-title">Create account</h5>
+    <p class="auth-sub">Order your favourite food today</p>
+
+    <div class="alert alert-danger d-none" id="errorMsg"></div>
+
+    <!-- BACKEND: action="/register" method="post" -->
+    <form id="regForm" action="login.html" method="get" novalidate>
+      <div class="mb-3">
+        <label class="form-label">Full name</label>
+        <input type="text" class="form-control" name="name" id="name"
+               placeholder="Your full name" required />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email address</label>
+        <input type="email" class="form-control" name="email" id="regEmail"
+               placeholder="you@email.com" required />
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" name="password" id="regPass"
+                 placeholder="Min 6 characters" minlength="6" required />
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Confirm password</label>
+          <input type="password" class="form-control" name="confirmPassword" id="confirmPass"
+                 placeholder="Repeat password" required />
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Phone number</label>
+        <input type="tel" class="form-control" name="phone" id="phone"
+               placeholder="10-digit mobile number" pattern="[0-9]{10}" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Delivery address</label>
+        <textarea class="form-control" name="address" id="address"
+                  rows="2" placeholder="House no, street, city"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 btn-food">Create account</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+  </div>
+</div>
+
+<script>
+  document.getElementById('regForm').addEventListener('submit', function(e) {
+    const name  = document.getElementById('name').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const pass  = document.getElementById('regPass').value;
+    const cpass = document.getElementById('confirmPass').value;
+    const err   = document.getElementById('errorMsg');
+
+    if (!name || !email || !pass) {
+      e.preventDefault();
+      err.textContent = 'All required fields must be filled.';
+      err.classList.remove('d-none'); return;
+    }
+    if (pass.length < 6) {
+      e.preventDefault();
+      err.textContent = 'Password must be at least 6 characters.';
+      err.classList.remove('d-none'); return;
+    }
+    if (pass !== cpass) {
+      e.preventDefault();
+      err.textContent = 'Passwords do not match.';
+      err.classList.remove('d-none'); return;
+    }
+  });
+</script>
+</body>
+</html>

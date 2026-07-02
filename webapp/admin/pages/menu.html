@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menu — FoodOrder</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light food-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand food-brand" href="index.html">🥗 CraveZone</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-2">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="menu.html">Menu</a></li>
+        <li class="nav-item">
+          <a class="nav-link cart-link" href="cart.html">
+            Cart <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+        </li>
+        <li class="nav-item"><a class="btn btn-outline-primary btn-sm" href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-4">
+  <!-- Search + filter bar -->
+  <div class="row g-2 mb-4 align-items-center">
+    <div class="col-md-5">
+      <input type="text" class="form-control" id="searchInput"
+             placeholder="Search for food..." oninput="filterMenu()" />
+    </div>
+    <div class="col-md-7">
+      <div class="d-flex gap-2 flex-wrap" id="filterBtns">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu grid -->
+  <!-- BACKEND: this div will be populated from DB via MenuServlet -->
+  <div class="row g-3" id="menuGrid">
+    <!-- rendered by menu.js -->
+  </div>
+
+  <div class="text-center py-4 d-none" id="noResults">
+    <p class="text-muted">No items found. Try a different search.</p>
+  </div>
+</div>
+
+<!-- Add to cart toast -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="cartToast" class="toast align-items-center text-bg-success border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMsg">Added to cart!</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto"
+              data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<footer class="food-footer mt-5">
+  <div class="container text-center">
+    <p class="mb-0">© 2025 FoodOrder</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/menu.js"></script>
+<script>
+  initMenu();
+</script>
+</body>
+</html>
